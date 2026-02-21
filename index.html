@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .restaurant-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .fade-in {
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-orange-50 text-gray-800">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md p-4 flex flex-wrap justify-between items-center sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-orange-500">Swiggy</h1>
+    <div class="flex flex-wrap items-center gap-4 text-sm">
+      <input type="text" id="searchInput" placeholder="Search restaurants..." class="border p-1 rounded" onkeyup="filterRestaurants()">
+      <select id="cuisineFilter" class="border p-1 rounded" onchange="filterRestaurants()">
+        <option value="">All Cuisines</option>
+        <option value="Biryani">Biryani</option>
+        <option value="Dosa">Dosa</option>
+        <option value="Paneer">Paneer</option>
+        <option value="Andhra">Andhra</option>
+        <option value="Punjab">Punjab</option>
+      </select>
+      <a href="#home" class="hover:text-orange-600">Home</a>
+      <a href="#about" class="hover:text-orange-600">About</a>
+      <a href="#restaurants" class="hover:text-orange-600">Restaurants</a>
+      <a href="#contact" class="hover:text-orange-600">Contact</a>
+      <a href="#order" class="hover:text-orange-600">Order</a>
+      <button onclick="openLogin()" class="bg-orange-500 text-white px-4 py-1 rounded hover:bg-orange-600 transition">Login</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="flex flex-col md:flex-row items-center justify-between px-6 md:px-20 py-16 bg-gradient-to-r from-orange-100 to-orange-300">
+    <div class="max-w-xl fade-in">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Order Food Online from Your Favorite Restaurants</h2>
+      <p class="text-lg mb-6">Delicious meals from North & South India delivered fast and fresh.</p>
+      <a href="#order" class="bg-orange-500 text-white px-6 py-3 rounded-xl hover:bg-orange-600 transition inline-block">Order Now</a>
+    </div>
+    <img src="https://www.tastingtable.com/img/gallery/20-delicious-indian-dishes-you-have-to-try-at-least-once/intro-1645057933.jpg" class="w-full md:w-1/2 rounded-xl" alt="Hero Dish">
+  </section>
+
+  <!-- Motivational Banner -->
+  <section class="bg-yellow-100 py-8 text-center">
+    <h2 class="text-3xl font-bold text-orange-700">"Craving Something Tasty? We’ve Got You Covered!" 🍲🍽️</h2>
+  </section>
+
+
+  <!-- About -->
+  <section id="about" class="px-6 md:px-20 py-12 bg-white fade-in">
+    <h3 class="text-4xl font-extrabold text-center text-orange-600 mb-6 animate-pulse">About Us</h3>
+    <p class="text-center text-lg max-w-3xl mx-auto text-gray-700">We bring the taste of India to your doorstep. From delicious Biryani to wholesome South Indian meals, we partner with top restaurants to deliver high-quality meals fast.</p>
+  </section>
+
+  <!-- Restaurants -->
+  <section id="restaurants" class="px-6 md:px-20 py-12 bg-orange-50">
+    <h3 class="text-3xl font-bold text-center mb-10">Top Picks for You</h3>
+    <div id="restaurantList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <!-- Restaurants dynamically inserted -->
+    </div>
+  </section>
+  
+   <!-- Slogan Section -->
+  <section class="bg-red-50 py-10 px-6 text-center">
+    <h3 class="text-2xl font-bold mb-4 text-orange-600">For All Our Foodies ❤️</h3>
+    <p class="text-lg max-w-2xl mx-auto italic text-gray-700">"Are you a Biryani? Because you've got layers and you're
+      worth the wait."</p>
+    <p class="text-lg max-w-2xl mx-auto italic text-gray-700">"If loving Dosa is wrong, I don't want to be right."</p>
+    <p class="text-lg max-w-2xl mx-auto italic text-gray-700 mb-4">"You must be a Thali—because you're everything in one
+      perfect package."</p>
+    <p class="text-xl font-semibold text-orange-500">Keep eating, keep smiling... until next time, bye! 👋</p>
+  </section>
+
+
+  <!-- Order Section -->
+  <section id="order" class="px-6 md:px-20 py-12 bg-white text-center">
+    <h3 class="text-3xl font-bold mb-6">Ready to Order?</h3>
+    <p class="text-lg mb-6">Click the button below and enjoy your favorite food delivered hot and fresh!</p>
+    <a href="#" class="bg-orange-500 text-white px-6 py-3 rounded-xl hover:bg-orange-600 transition">Start Ordering</a>
+  </section>
+
+  <!-- Contact Us -->
+  <section id="contact" class="px-6 md:px-20 py-12 bg-orange-100 text-center">
+    <h3 class="text-3xl font-bold mb-4">Contact Us</h3>
+    <p class="text-lg">Location: 98 Food Street, Chennai</p>
+    <p class="mt-2 text-orange-600 font-semibold">Mobile: +91 90039 39670</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-orange-500 text-white text-center py-6">
+    <p>&copy; 2025 Swiggy Clone. All rights reserved.</p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center hidden z-50">
+    <div class="bg-white p-6 rounded-xl w-96 relative shadow-xl">
+      <button onclick="closeLogin()" class="absolute top-2 right-2 text-gray-600 hover:text-black">&times;</button>
+      <h2 class="text-2xl font-bold mb-4 text-center">Login</h2>
+      <input id="loginEmail" type="email" placeholder="Email" class="w-full p-3 border rounded mb-3" />
+      <input id="loginPassword" type="password" placeholder="Password" class="w-full p-3 border rounded mb-4" />
+      <button onclick="handleLogin()" class="w-full bg-orange-500 text-white py-2 rounded hover:bg-orange-600">Submit</button>
+      <p class="text-sm mt-3 text-center">Don't have an account? <span class="text-orange-600 cursor-pointer" onclick="openRegister()">Register</span></p>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center hidden z-50">
+    <div class="bg-white p-6 rounded-xl w-96 relative shadow-xl">
+      <button onclick="closeRegister()" class="absolute top-2 right-2 text-gray-600 hover:text-black">&times;</button>
+      <h2 class="text-2xl font-bold mb-4 text-center">Register</h2>
+      <input id="regEmail" type="email" placeholder="Email" class="w-full p-3 border rounded mb-3" />
+      <input id="regPassword" type="password" placeholder="Password" class="w-full p-3 border rounded mb-4" />
+      <button onclick="handleRegister()" class="w-full bg-orange-500 text-white py-2 rounded hover:bg-orange-600">Register</button>
+    </div>
+  </div>
+
+  <script>
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+    function openLogin() {
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function closeLogin() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function openRegister() {
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('registerModal').classList.remove('hidden');
+    }
+
+    function closeRegister() {
+      document.getElementById('registerModal').classList.add('hidden');
+    }
+
+    function handleRegister() {
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      if (email && password) {
+        users[email] = password;
+        localStorage.setItem('users', JSON.stringify(users));
+        alert('Registration successful! Please log in.');
+        closeRegister();
+        openLogin();
+      } else {
+        alert('Please fill out all fields.');
+      }
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      if (users[email] === password) {
+        alert(`Welcome back, foodie!`);
+        closeLogin();
+      } else {
+        alert('Invalid credentials! Try again or register.');
+      }
+    }
+
+    const restaurants = [
+      { name: "Hyderabadi Treats", cuisine: "Biryani", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTLETHygJZ1iGyBd7EUjwLwTLqVqBbWrtHBL1FpyvRz9j4_4aXa0_CbLs&s=10", price: "₹250", rating: 4.5 },
+      { name: "Dosa Delight", cuisine: "Dosa", img: "https://thumbs.dreamstime.com/z/assorted-south-indian-breakfast-foods-wooden-background-ghee-dosa-uttappam-medhu-vada-pongal-podi-idly-chutney-dishes-223921750.jpg", price: "₹180", rating: 4.2 },
+      { name: "North Spice", cuisine: "Paneer", img: "https://thumbs.dreamstime.com/b/assorted-indian-food-curry-butter-chicken-paneer-chiken-tikka-biryani-dishes-appetisers-indeed-cuisine-rice-lentils-290022252.jpg", price: "₹220", rating: 4.4 },
+      { name: "Tamil Tiffin", cuisine: "South", img: "https://images.hindustantimes.com/img/2022/08/27/1600x900/onam_sadhya_1661591566375_1661591577981_1661591577981.jpg", price: "₹200", rating: 4.3 },
+      { name: "Punjab Rasoi", cuisine: "Punjab", img: "https://thumbs.dreamstime.com/z/punjabi-vegetarian-thaali-meals-punjabi-vegetarian-thaali-meals-served-steel-plate-consisting-roti-salad-pickle-three-125773392.jpg", price: "₹230", rating: 4.1 },
+      { name: "Andhra Spice", cuisine: "Andhra", img: "https://thumbs.dreamstime.com/z/andhra-thaali-meals-traditional-south-indian-platter-buffet-consisting-rice-potato-curry-tomato-lemon-sweet-shakkar-pongal-125773262.jpg", price: "₹210", rating: 4.6 }
+    ];
+
+    function renderRestaurants(data) {
+      const container = document.getElementById("restaurantList");
+      container.innerHTML = data.map(r => `
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+          <img src="${r.img}" alt="" class="restaurant-img">
+          <h4 class="text-xl font-semibold">${r.name}</h4>
+          <p class="text-sm text-gray-700">${r.cuisine}</p>
+          <p class="text-orange-600 font-bold mt-1">${r.price}</p>
+          <p class="text-yellow-500 mt-1">${'★'.repeat(Math.floor(r.rating))} <span class="text-sm text-gray-600">(${r.rating})</span></p>
+        </div>
+      `).join("");
+    }
+
+    function filterRestaurants() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const cuisine = document.getElementById("cuisineFilter").value;
+      const filtered = restaurants.filter(r =>
+        r.name.toLowerCase().includes(search) &&
+        (cuisine === "" || r.cuisine.includes(cuisine))
+      );
+      renderRestaurants(filtered);
+    }
+
+    renderRestaurants(restaurants);
+  </script>
+</body>
+
+</html>
+
